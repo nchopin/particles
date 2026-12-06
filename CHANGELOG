@@ -9,6 +9,7 @@ All notable changes to this project will be documented in this file.
 
 ### BUG FIXES
 - datasets: Sonar all responses were set to 0
+- resampling: inverse_cdf could return an index >= N when the weights sum to slightly less than one
 
 ## [0.4] - 2023-09-01
 # Blog post: <https://statisfaction-blog.github.io/posts/01-09-2023-particles-v0.4/>
