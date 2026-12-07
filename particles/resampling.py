@@ -500,9 +500,10 @@ def inverse_cdf(su, W):
     j = 0
     s = W[0]
     M = su.shape[0]
+    N = W.shape[0]
     A = np.empty(M, dtype=np.int64)
     for n in range(M):
-        while su[n] > s:
+        while su[n] > s and j < N - 1:
             j += 1
             s += W[j]
         A[n] = j
