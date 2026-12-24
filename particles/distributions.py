@@ -589,10 +589,10 @@ class NegativeBinomial(DiscreteDist):
         return random.negative_binomial(self.n, self.p, size=size)
 
     def logpdf(self, x):
-        return stats.nbinom.logpmf(x, self.p, self.n)
+        return stats.nbinom.logpmf(x, self.n, self.p)
 
     def ppf(self, u):
-        return stats.nbinom.ppf(u, self.p, self.n)
+        return stats.nbinom.ppf(u, self.n, self.p)
 
 
 class Categorical(DiscreteDist):
