@@ -1051,7 +1051,9 @@ class VaryingCovNormal(MvNormal):
         halflogdetcov = np.sum(np.log(np.diagonal(self.L, axis1=1, axis2=2)), axis=1)
         # not as efficient as triangular_solve, but numpy does not have
         # a "tensor" version of triangular_solve
-        z = nla.solve(self.L, x - self.loc)
+        # Explicit column right-hand sides work with NumPy 1 and 2.
+        xc = np.atleast_2d(x - self.loc)
+        z = nla.solve(self.L, xc[..., None])[..., 0]
         norm_cst = self.dim * HALFLOG2PI + halflogdetcov
         return -0.5 * np.sum(z * z, axis=1) - norm_cst
 
