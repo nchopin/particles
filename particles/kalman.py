@@ -200,14 +200,16 @@ def filter_step(G, covY, pred, yt):
     ----------
     G:  (dy, dx) numpy array
         mean of Y_t | X_t is G * X_t
-    covX: (dx, dx) numpy array
+    covY: (dy, dy) numpy array
         covariance of Y_t | X_t
     pred: MeanAndCov object
         predictive distribution at time t
+    yt: (dy,) numpy array
+        observation at time t
 
     Returns
     -------
-    pred: MeanAndCov object
+    filt: MeanAndCov object
         filtering distribution at time t
     logpyt: float
         log density of Y_t | Y_{0:t-1}
@@ -236,23 +238,25 @@ def filter_step_asarray(G, covY, pred, yt):
     ----------
     G:  (dy, dx) numpy array
         mean of Y_t | X_t is G * X_t
-    covX: (dx, dx) numpy array
+    covY: (dy, dy) numpy array
         covariance of Y_t | X_t
     pred: MeanAndCov object
         predictive distribution at time t
+    yt: (dy,) numpy array
+        observation at time t
 
     Returns
     -------
-    pred: MeanAndCov object
+    filt: MeanAndCov object
         filtering distribution at time t
-    logpyt: float
-        log density of Y_t | Y_{0:t-1}
+    logpyt: numpy array
+        log density of Y_t | Y_{0:t-1} for each predictive mean
 
     Note
     ----
     This performs the filtering step for N distinctive predictive means:
-    filt.mean should be a (N, dx) or (N) array; pred.mean in the output
-    will have the same shape.
+    pred.mean should be an (N, dx) array, or an (N,) array if dx is 1.
+    Each row of filt.mean corresponds to one predictive mean.
 
     """
     pm = pred.mean[:, np.newaxis] if pred.mean.ndim == 1 else pred.mean
