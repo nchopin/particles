@@ -1169,13 +1169,27 @@ class StructDist(ProbDist):
 
         chain_rule = OrderedDict()
         chain_rule['mu'] = Normal()
-        chain_rule['tau'] = Cond(lambda x: Normal(loc=x['mu'])
+        chain_rule['tau'] = Cond(lambda x: Normal(loc=x['mu']))
         prior = StructDist(chain_rule)
         # means mu~N(0,1), tau|mu ~ N(mu,1)
 
-    In the third line, ``Cond`` is a ``ProbDist`` class that represents
-    a conditionalp distribution; it is initialized with a function that
-    returns for each ``x`` a distribution that may depend on fields in ``x``.
+    The function passed to ``Cond`` receives all samples at once.
+    For a vector-valued conditional distribution, specify the field
+    dimension and return one mean vector per sample::
+
+        chain_rule = OrderedDict()
+        chain_rule['w'] = Categorical(p=np.array([0.5, 0.5]))
+        chain_rule['z'] = Cond(
+            lambda x: MvNormal(loc=x['w'][:, None] * np.array([1., 0.]), scale=0.01),
+            dim=2,
+        )
+        prior = StructDist(chain_rule)
+        x = prior.rvs(size=5)
+        # x['z'].shape == (5, 2)
+
+    Here ``x['w']`` has shape ``(5,)``. Adding a singleton axis makes it
+    ``(5, 1)``, so multiplying by a vector of shape ``(2,)`` broadcasts
+    to ``(5, 2)``. The two coordinates have means ``w`` and zero.
 
     Parameters
     ----------
